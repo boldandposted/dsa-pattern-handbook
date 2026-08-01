@@ -1,7 +1,28 @@
+import { useEffect } from "react";
 import "./App.css";
 
 export default function App() {
-  const razorpayLink = "#";
+  useEffect(() => {
+    const form = document.getElementById("razorpay-payment-button");
+
+    if (!form) return;
+
+    form.innerHTML = "";
+
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/payment-button.js";
+    script.async = true;
+    script.setAttribute(
+      "data-payment_button_id",
+      "pl_TKTl89tHPqY92R"
+    );
+
+    form.appendChild(script);
+
+    return () => {
+      form.innerHTML = "";
+    };
+  }, []);
 
   return (
     <div className="container">
@@ -41,8 +62,8 @@ export default function App() {
             </div>
 
             <div className="oldPrice">
-  MRP <s>₹299</s>
-</div>
+              MRP <s>₹299</s>
+            </div>
 
             <div className="newPrice">
               ₹250
@@ -52,14 +73,15 @@ export default function App() {
               Save ₹49
             </div>
 
-            <button
-              onClick={() => window.open(razorpayLink, "_blank")}
-            >
-              Buy Handbook
-            </button>
+            {/* Razorpay Payment Button */}
+           <div className="paymentBox">
+
+  <form id="razorpay-payment-button"></form>
+
+</div>
 
             <div className="delivery">
-              📩  Delivered within 24 hours via email
+              📩 Delivered within 24 hours via email
             </div>
 
           </div>
@@ -79,73 +101,61 @@ export default function App() {
           <div className="card">
             <div className="icon">⚡</div>
             <h4>30 DSA Patterns</h4>
-
             <ul>
               <li>Golden Rules</li>
               <li>Pattern Radar</li>
               <li>Interview Examples</li>
             </ul>
-
           </div>
 
           <div className="card">
             <div className="icon">🌊</div>
             <h4>Decision Flowcharts</h4>
-
             <ul>
               <li>Know when to use</li>
               <li>Avoid wrong approaches</li>
               <li>Visual decisions</li>
             </ul>
-
           </div>
 
           <div className="card">
             <div className="icon">🎨</div>
             <h4>Visual Intuition</h4>
-
             <ul>
               <li>Step-by-step diagrams</li>
               <li>Easy understanding</li>
               <li>Animated thinking</li>
             </ul>
-
           </div>
 
           <div className="card">
             <div className="icon">💻</div>
             <h4>Python Code</h4>
-
             <ul>
               <li>Clean syntax</li>
               <li>Interview Ready</li>
               <li>Optimized solutions</li>
             </ul>
-
           </div>
 
           <div className="card">
             <div className="icon">📄</div>
             <h4>Cheat Sheets</h4>
-
             <ul>
               <li>Quick revision</li>
               <li>Time Complexity</li>
               <li>Space Complexity</li>
             </ul>
-
           </div>
 
           <div className="card">
             <div className="icon">🚀</div>
             <h4>Case Studies</h4>
-
             <ul>
               <li>LeetCode Problems</li>
               <li>Interview Scenarios</li>
               <li>Deep Dive Analysis</li>
             </ul>
-
           </div>
 
         </div>
@@ -161,19 +171,12 @@ export default function App() {
         <div className="insideGrid">
 
           <div>🌊 Decision Flowchart</div>
-
           <div>🎨 Visual Intuition</div>
-
           <div>🚦 Pattern Recognition Radar</div>
-
           <div>🧠 Mental Checklist</div>
-
           <div>💻 Python Implementation</div>
-
           <div>📄 Quick Revision Cheat Sheet</div>
-
           <div>💼 Real Interview Case Studies</div>
-
           <div>⚡ Time & Space Complexity</div>
 
         </div>

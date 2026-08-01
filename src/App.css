@@ -75,7 +75,10 @@ transform:translateY(-8px) rotate(-2deg);
 .pricing{
 display:flex;
 flex-direction:column;
-align-items:flex-start;
+align-items:center;
+justify-content:center;
+text-align:center;
+min-width:330px;
 }
 
 .offerTag{
@@ -84,7 +87,7 @@ color:white;
 padding:12px 22px;
 border-radius:999px;
 font-weight:700;
-margin-bottom:25px;
+margin-bottom:45px;
 box-shadow:0 10px 25px rgba(68,93,72,.25);
 }
 
@@ -94,9 +97,11 @@ color:#777;
 margin-bottom:8px;
 }
 
-.oldPrice span{
-text-decoration:line-through;
+.oldPrice s{
 font-size:30px;
+color:#888;
+text-decoration:line-through;
+text-decoration-thickness:2px;
 }
 
 .newPrice{
@@ -107,7 +112,7 @@ line-height:1;
 }
 
 .save{
-margin:12px 0 24px;
+margin:18px 0 22px;
 font-weight:700;
 font-size:20px;
 color:#2E7D32;
@@ -213,9 +218,7 @@ margin-bottom:18px;
 padding-left:20px;
 line-height:2;
 color:#5E3023;
-}
-
-/* ---------------- INSIDE ---------------- */
+}/* ---------------- INSIDE ---------------- */
 
 .inside{
 margin-top:120px;
@@ -234,6 +237,12 @@ border-radius:18px;
 font-size:20px;
 font-weight:600;
 color:#001524;
+transition:.3s;
+}
+
+.insideGrid div:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 /* ---------------- PREVIEW ---------------- */
@@ -252,6 +261,44 @@ transition:.3s;
 
 .preview img:hover{
 transform:scale(1.01);
+}
+
+/* ---------- PAYMENT BOX ---------- */
+
+.paymentBox{
+    margin-top:30px;
+    padding:24px 20px;
+    width:280px;
+
+    background:#FFF8F1;
+
+    border:2px solid #445D48;
+    border-radius:22px;
+    box-shadow:0 12px 28px rgba(0,21,36,.08);
+
+    text-align:center;
+}
+
+.paymentText{
+    font-size:22px;
+    font-weight:700;
+    color:#001524;
+    margin-bottom:18px;
+}
+
+.paymentSubtext{
+    margin-top:18px;
+    font-size:14px;
+    color:#666;
+}
+
+#razorpay-payment-button{
+    display:flex;
+    justify-content:center;
+}
+
+#razorpay-payment-button iframe{
+    border:none;
 }
 
 /* ---------------- MOBILE ---------------- */
@@ -282,7 +329,13 @@ grid-template-columns:repeat(2,1fr);
 grid-template-columns:repeat(2,1fr);
 }
 
+.heroContent{
+gap:50px;
 }
+
+}
+
+/* ---------------- SMALL MOBILE ---------------- */
 
 @media(max-width:700px){
 
@@ -321,9 +374,30 @@ width:260px;
 font-size:54px;
 }
 
+.offerTag{
+font-size:14px;
+padding:10px 18px;
+}
+
+.oldPrice{
+font-size:16px;
+}
+
+.oldPrice s{
+font-size:24px;
+}
+
+.save{
+font-size:18px;
+}
+
 button{
 width:100%;
-max-width:280px;
+max-width:300px;
+}
+
+#razorpay-payment-button{
+justify-content:center;
 }
 
 .stats{
@@ -348,12 +422,38 @@ font-size:34px;
 padding:24px;
 }
 
+.icon{
+font-size:34px;
+}
+
+.card h4{
+font-size:22px;
+}
+
+.card ul{
+font-size:16px;
+}
+
+.stat{
+padding:28px;
+}
+
 .stat h2{
 font-size:40px;
 }
 
 .stat p{
 font-size:16px;
+}
+
+.insideGrid div{
+font-size:18px;
+padding:18px;
+}
+
+.delivery{
+font-size:15px;
+line-height:1.7;
 }
 
 }
